@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Background Changer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <!-- Header -->
+      <div class="header">
+        <span class="label">Studio</span>
+        <h1>Background<br/><em>Changer</em></h1>
+        <p class="subtitle">Set any Color OR Image as background </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="color">🎨 Color</button>
+        <button class="tab" data-tab="image">🖼️ Image</button>
+      </div>
+
+      <!-- COLOR PANEL -->
+      <div class="panel" id="panel-color">
+
+        <div class="section">
+          <span class="section-label">Presets</span>
+          <div class="presets">
+            <button class="color-btn" data-color="#E63946" style="--c:#E63946"><span class="swatch"></span>Red</button>
+            <button class="color-btn" data-color="#457B9D" style="--c:#457B9D"><span class="swatch"></span>Blue</button>
+            <button class="color-btn" data-color="#2D6A4F" style="--c:#2D6A4F"><span class="swatch"></span>Green</button>
+            <button class="color-btn" data-color="#E9C46A" style="--c:#E9C46A"><span class="swatch"></span>Yellow</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <span class="section-label">Custom</span>
+          <label class="color-picker-wrap" for="colorPicker">
+            <span class="picker-icon">⬤</span>
+            <span>Choose color</span>
+            <input type="color" id="colorPicker" value="#ffffff" />
+          </label>
+        </div>
+
+        <button id="resetBtn" class="reset-btn">↺ Reset to White</button>
+
+        <div class="current-color">
+          <span class="section-label">Current</span>
+          <span id="colorHex" class="hex-display">#FFFFFF</span>
+        </div>
+
+      </div>
+
+      <!-- IMAGE PANEL -->
+      <div class="panel hidden" id="panel-image">
+
+        <div class="section">
+          <span class="section-label">Predefined</span>
+          <div class="img-grid">
+            <button class="img-btn" data-img="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" alt="Mountains" loading="lazy"/>
+              <span>Mountains</span>
+            </button>
+            <button class="img-btn" data-img="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" alt="Beach" loading="lazy"/>
+              <span>Beach</span>
+            </button>
+            <button class="img-btn" data-img="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600">
+              <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400" alt="Forest" loading="lazy"/>
+              <span>Forest</span>
+            </button>
+            <button class="img-btn" data-img="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400" alt="Night Sky" loading="lazy"/>
+              <span>Night Sky</span>
+            </button>
+            <button class="img-btn" data-img="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=1600">
+              <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=400" alt="Sunset" loading="lazy"/>
+              <span>Sunset</span>
+            </button>
+            <button class="img-btn" data-img="https://images.unsplash.com/photo-1490750967868-88df5691cc8c?w=1600">
+              <img src="https://images.unsplash.com/photo-1490750967868-88df5691cc8c?w=400" alt="Flowers" loading="lazy"/>
+              <span>Flowers</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section">
+          <span class="section-label">Custom URL</span>
+          <div class="url-row">
+            <input type="url" id="imgUrl" placeholder="https://example.com/photo.jpg" />
+            <button id="applyUrl">Apply</button>
+          </div>
+          <p class="url-hint">Directly paste any image URL</p>
+        </div>
+
+        <button id="resetImgBtn" class="reset-btn">↺ Remove Image</button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

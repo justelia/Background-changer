@@ -1,0 +1,303 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --card: rgba(255,255,255,0.75);
+  --border: rgba(0,0,0,0.10);
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #1a1a1a;
+  --radius: 18px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.07);
+}
+
+body {
+  min-height: 100vh;
+  background-color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background-color 0.4s ease, background-image 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  padding: 20px;
+}
+
+/* ── Card ── */
+.container { width: 100%; max-width: 460px; }
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Header ── */
+.header { display: flex; flex-direction: column; gap: 5px; }
+
+.label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.55rem, 5vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.header h1 em { font-style: italic; opacity: 0.50; }
+
+.subtitle { font-size: 12px; color: var(--muted); }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tab.active {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* ── Panels ── */
+.panel { display: flex; flex-direction: column; gap: 18px; }
+.panel.hidden { display: none; }
+
+/* ── Sections ── */
+.section { display: flex; flex-direction: column; gap: 9px; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Color Preset Buttons ── */
+.presets { display: flex; flex-wrap: wrap; gap: 9px; }
+
+.color-btn {
+  flex: 1 1 calc(50% - 5px);
+  min-width: 90px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: rgba(255,255,255,0.55);
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.color-btn .swatch {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background-color: var(--c);
+  border: 1.5px solid rgba(0,0,0,0.12);
+  flex-shrink: 0;
+}
+
+.color-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(0,0,0,0.10);
+  border-color: rgba(0,0,0,0.2);
+}
+.color-btn:active { transform: translateY(0); box-shadow: none; }
+
+/* ── Custom Color Picker ── */
+.color-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: rgba(255,255,255,0.55);
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+
+.picker-icon { font-size: 15px; color: var(--muted); }
+
+.color-picker-wrap:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(0,0,0,0.10);
+}
+
+#colorPicker {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%; height: 100%;
+  cursor: pointer;
+  border: none; padding: 0;
+}
+
+/* ── Image Grid ── */
+.img-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.img-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 11px;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: border-color 0.18s, transform 0.15s, box-shadow 0.15s;
+  overflow: hidden;
+}
+
+.img-btn img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+
+.img-btn span {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.img-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+  border-color: rgba(0,0,0,0.18);
+}
+
+.img-btn.active {
+  border-color: var(--accent);
+}
+
+/* ── URL Input Row ── */
+.url-row {
+  display: flex;
+  gap: 8px;
+}
+
+#imgUrl {
+  flex: 1;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.6);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 0;
+}
+
+#imgUrl:focus { border-color: rgba(0,0,0,0.3); }
+#imgUrl::placeholder { color: #bbb; }
+
+#applyUrl {
+  padding: 10px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+
+#applyUrl:hover { opacity: 0.78; }
+
+.url-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: -2px;
+}
+
+/* ── Reset Button ── */
+.reset-btn {
+  width: 100%;
+  padding: 11px;
+  border: 1.5px solid var(--accent);
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.reset-btn:hover { opacity: 0.80; transform: translateY(-1px); }
+.reset-btn:active { transform: translateY(0); }
+
+/* ── Current Color ── */
+.current-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.hex-display {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+
+/* ── Mobile ── */
+@media (max-width: 400px) {
+  .card { padding: 24px 16px 20px; }
+  .color-btn { flex: 1 1 100%; }
+  .img-grid { grid-template-columns: repeat(2, 1fr); }
+}
